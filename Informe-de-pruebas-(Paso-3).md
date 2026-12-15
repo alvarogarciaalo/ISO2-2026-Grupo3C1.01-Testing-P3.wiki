@@ -112,6 +112,8 @@ mvn clean verify
 - Informe JaCoCo: `target/site/jacoco/index.html`
 - Resultados de Surefire: `target/surefire-reports`
 
+Los informes de la última ejecución están subidos en la carpeta [`target/`](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/tree/hotfix/paso3-casos-documento-final/target) de la rama `hotfix/paso3-casos-documento-final`.
+
 **Pareja responsable del Paso 3:**
 
 - Miguel Ángel Molina Soto (`Suter06`)

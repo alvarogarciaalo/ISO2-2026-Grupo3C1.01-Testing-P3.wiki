@@ -45,6 +45,15 @@ El umbral mínimo exigido es el 80 % de líneas, y el `pom.xml` lo comprueba en 
 
 ---
 
+## Informes generados por Maven
+
+Los informes completos están guardados en la carpeta `target/` de la rama [`hotfix/paso3-casos-documento-final`](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/tree/hotfix/paso3-casos-documento-final/target), como en el ejemplo de la asignatura (`main` no incluye `target/`):
+
+* Surefire: [`target/surefire-reports/`](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/tree/hotfix/paso3-casos-documento-final/target/surefire-reports) y [`target/reports/surefire.html`](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/blob/hotfix/paso3-casos-documento-final/target/reports/surefire.html)
+* JaCoCo: [`target/site/jacoco/`](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/tree/hotfix/paso3-casos-documento-final/target/site/jacoco) (`index.html`, `jacoco.csv` y `jacoco.xml`)
+
+---
+
 ## Informe completo
 
 El detalle de los casos, los valores límite, la comprobación de los resultados esperados, todas las capturas y cómo ejecutar las pruebas está en [Informe de pruebas (Paso 3)](Informe-de-pruebas-(Paso-3)).
