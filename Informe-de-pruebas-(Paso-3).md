@@ -5,7 +5,7 @@
 - **Paso:** 3. Implementación de los casos de prueba en JUnit 5.
 - **Clase probada:** `riego.RecomendadorRiego`.
 - **Método:** `recomendarRiego(humedad, temperatura, previsionLluvia, hora) -> RecomendacionRiego`.
-- **Diseño de casos:** documento del Paso 2, `ISO2-2026-Grupo3C1.01-Testing-P3.pdf`.
+- **Diseño de casos:** documento del Paso 2, [ISO2-2026-Grupo3C1.01-Testing-P3.pdf](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/blob/develop/docs/ISO2-2026-Grupo3C1.01-Testing-P3.pdf).
 - **Ramas:** `hotfix/paso3-tests-riego` ([PR #2](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/2) y [#3](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/3)) y `hotfix/paso3-casos-documento-final` ([PR #4](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/4) y [#5](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/5)), fusionadas en `develop` y en `main`.
 - **Clase de prueba:** `src/test/java/riego/RecomendadorRiegoTest.java`.
 - **Datos de los casos:**
