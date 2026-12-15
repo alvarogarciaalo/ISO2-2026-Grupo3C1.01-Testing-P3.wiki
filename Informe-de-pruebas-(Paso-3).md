@@ -6,7 +6,7 @@
 - **Clase probada:** `riego.RecomendadorRiego`.
 - **Método:** `recomendarRiego(humedad, temperatura, previsionLluvia, hora) -> RecomendacionRiego`.
 - **Diseño de casos:** documento del Paso 2, `ISO2-2026-Grupo3C1.01-Testing-P3.pdf`.
-- **Rama:** `hotfix/paso3-tests-riego` ([PR #2](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/2)).
+- **Ramas:** `hotfix/paso3-tests-riego` ([PR #2](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/2) y [#3](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/3)) y `hotfix/paso3-casos-documento-final` ([PR #4](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/4) y [#5](https://github.com/alvarogarciaalo/ISO2-2026-Grupo3C1.01-Testing-P3/pull/5)), fusionadas en `develop` y en `main`.
 - **Clase de prueba:** `src/test/java/riego/RecomendadorRiegoTest.java`.
 - **Datos de los casos:**
   - `src/test/resources/riego/each-use.csv`
@@ -16,27 +16,31 @@
 
 ## Casos implementados
 
+Los casos son los de las tablas del documento del Paso 2. Cada fila de las tablas es una fila de los CSV, con el mismo identificador.
+
 | Conjunto | Casos | Descripción |
 |---|---:|---|
-| Each use | 11 | Casos `EU-1` a `EU-11`. |
-| Pairwise | 99 | Casos `PW01` a `PW99`. Cubren los 249 pares de valores de las 6 parejas de variables. |
+| Each use | 13 | Casos `EU-1` a `EU-13`. |
+| Pairwise | 130 | Casos `PW-1` a `PW-130`. Cubren los 301 pares de valores de las 6 parejas de variables. |
 | Cobertura de decisiones | 7 | Casos `DC1` a `DC7`. |
-| MC/DC | 18 | Casos `M1.1` a `M5.4` y `DC5` a `DC7`. |
-| Valores límite | 5 | Comprobaciones de los valores límite indicados. |
-| Comprobación de hora nula | 1 | Documenta que una hora nula lanza `NullPointerException`. |
+| MC/DC | 15 | Conjunto consolidado: `M1.1` a `M5.4`, sin `M3.1`. |
+| Valores límite | 5 | Comprobaciones extra de los valores límite indicados. |
+| Comprobación de hora nula | 1 | Comprobación extra de que una hora nula lanza `NullPointerException`. |
 
 El conjunto pairwise considera:
 
-- Humedad: 11 valores.
+- Humedad: 13 valores.
 - Temperatura: 5 valores.
 - Lluvia: 2 valores.
-- Hora: 9 valores.
+- Hora: 10 valores, incluida la hora nula.
+
+Los casos con hora nula esperan `NullPointerException`, como indican las tablas del documento.
 
 ## Resultados de Surefire
 
 | Métrica | Resultado |
 |---|---:|
-| Pruebas ejecutadas | 141 |
+| Pruebas ejecutadas | 171 |
 | Fallos | 0 |
 | Errores | 0 |
 | Omitidas | 0 |
@@ -74,17 +78,16 @@ Las pruebas detectaron los 5 cambios.
 
 ## Observaciones
 
-- El método no valida la humedad fuera de `[0,100]`.
-- Las pruebas asumen entradas válidas.
-- El anexo A, con la tabla pairwise del documento del Paso 2, no está incluido en el documento.
-- Por este motivo, el conjunto pairwise de 99 casos se generó y verificó al implementar los tests.
-- Los resultados esperados se calcularon con las reglas del pseudocódigo.
+- Antes de implementarlos se comprobaron los resultados esperados de las 165 filas de las tablas con las reglas del pseudocódigo: todos coinciden.
+- También se comprobó que los 130 casos pairwise cubren los 301 pares de valores.
+- El método no valida la humedad fuera de `[0,100]`; los valores `-10` y `110` del documento se prueban con el comportamiento actual.
+- Con una hora nula y humedad mayor que 60 con temperatura menor que 5, el método devuelve `DRENAJE_DE_EMERGENCIA` antes de usar la hora.
 
 ## Capturas
 
 ### Resultados de Surefire
 
-![Resumen de Surefire: 141 pruebas, 0 fallos](imagenes/surefire-resumen.png)
+![Resumen de Surefire: 171 pruebas, 0 fallos](imagenes/surefire-resumen.png)
 
 ### Cobertura JaCoCo del proyecto
 
